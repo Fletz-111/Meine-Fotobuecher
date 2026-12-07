@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fotobücher">
+  <meta name="description" content="Deine privaten digitalen Fotobücher.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>Meine Fotobücher</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">DEINE ERINNERUNGEN</p>
+      <h1>Meine Fotobücher</h1>
+    </div>
+    <button class="round-button" id="newAlbumTop" aria-label="Fotobuch erstellen">＋</button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p>Ein Zuhause für deine schönsten Momente.</p>
+      <span id="albumCount">0 Fotobücher</span>
+    </section>
+
+    <section id="albumGrid" class="album-grid" aria-live="polite"></section>
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon">▧</div>
+      <h2>Dein erstes Fotobuch wartet</h2>
+      <p>Erstelle einen Ordner und füge deine Lieblingsfotos hinzu.</p>
+      <button class="primary-button" id="createFirst">＋ Fotobuch erstellen</button>
+    </section>
+  </main>
+
+  <footer>Privat auf diesem Gerät gespeichert</footer>
+
+  <dialog id="albumDialog" class="dialog">
+    <form method="dialog" id="albumForm">
+      <div class="dialog-head">
+        <div><p class="eyebrow">NEUE SAMMLUNG</p><h2>Fotobuch erstellen</h2></div>
+        <button class="icon-button" value="cancel" aria-label="Schließen">✕</button>
+      </div>
+      <label for="albumName">Name des Fotobuchs</label>
+      <input id="albumName" maxlength="60" placeholder="z. B. Urlaub 2026" required>
+      <div class="dialog-actions">
+        <button class="secondary-button" value="cancel">Abbrechen</button>
+        <button class="primary-button" id="saveAlbum" value="default">Erstellen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bookDialog" class="dialog book-dialog">
+    <div class="book-shell">
+      <div class="book-header">
+        <button class="icon-button" id="backToBooks" aria-label="Zurück">←</button>
+        <div class="book-heading"><p class="eyebrow">DEIN FOTOBUCH</p><h2 id="bookTitle"></h2></div>
+        <button class="icon-button" id="bookMenu" aria-label="Fotobuch-Menü">•••</button>
+      </div>
+      <div class="book-toolbar">
+        <label class="primary-button upload-button">＋ Fotos hinzufügen
+          <input id="photoPicker" type="file" accept="image/*" multiple>
+        </label>
+        <label class="secondary-button upload-button">📷 Kamera
+          <input id="cameraPicker" type="file" accept="image/*" capture="environment">
+        </label>
+      </div>
+      <div id="photoGrid" class="photo-grid"></div>
+      <div id="bookEmpty" class="book-empty">
+        <div class="empty-icon">▧</div><h3>Noch keine Fotos</h3>
+        <p>Füge Bilder aus deiner Mediathek hinzu oder nimm ein neues Foto auf.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="viewerDialog" class="viewer-dialog">
+    <div class="viewer-top">
+      <button class="viewer-control" id="closeViewer" aria-label="Schließen">✕</button>
+      <span id="photoPosition"></span>
+      <button class="viewer-control" id="deletePhoto" aria-label="Foto löschen">⌫</button>
+    </div>
+    <div class="viewer-stage">
+      <button class="viewer-arrow" id="previousPhoto" aria-label="Vorheriges Foto">‹</button>
+      <img id="largePhoto" alt="Foto aus deinem Fotobuch">
+      <button class="viewer-arrow" id="nextPhoto" aria-label="Nächstes Foto">›</button>
+    </div>
+    <div class="viewer-caption">
+      <input id="photoCaption" maxlength="120" placeholder="Bildbeschreibung hinzufügen …">
+      <button class="secondary-button" id="saveCaption">Speichern</button>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

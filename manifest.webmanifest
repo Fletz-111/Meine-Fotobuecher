@@ -1,0 +1,19 @@
+{
+  "name": "Meine Fotobücher",
+  "short_name": "Fotobücher",
+  "description": "Deine privaten digitalen Fotobücher",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f8f6f2",
+  "theme_color": "#f5f1eb",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "de"
+}
